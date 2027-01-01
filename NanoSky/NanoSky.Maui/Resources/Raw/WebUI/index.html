@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nano</title>
+  <link rel="stylesheet" href="nanosky-ui.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Ultra-compact 380x74 frameless draggable 2-row capsule with rounded 3D border -->
+    <div id="bar-card" class="bar-card">
+      <div class="bar-accent"></div>
+      <div class="bar-inner">
+        <!-- Row 1: draggable status header + sleek toolbar icons + right-aligned neutral window controls -->
+        <div class="bar-top" data-drag="true">
+          <div class="brand-group" data-drag="true">
+            <span class="brand-mark" data-tooltip="Nano — drag to move" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+              </svg>
+            </span>
+            <button id="btn-win-zoom" class="icon-btn sm left-editor-btn" type="button" data-tooltip="Expand / Quick Actions" aria-label="Expand or Quick Actions" data-no-drag="true">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.4"/></svg>
+            </button>
+            <button id="btn-chat" class="icon-btn sm left-editor-btn" type="button" data-tooltip="Chat &amp; Editor Window" aria-label="Open Chat and Editor Window" data-no-drag="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+            <span id="state-badge" class="state-badge" data-tooltip="Agent status"><span id="state-dot" class="state-dot"></span><span id="state-text">Ready</span></span>
+            <span id="mic-badge" class="mic-badge" data-tooltip="Microphone / Live status"><span class="mic-dot"></span><span id="mic-label">OFF</span></span>
+          </div>
+          <div class="bar-right" data-no-drag="true">
+            <div class="util-group" data-no-drag="true">
+              <button id="btn-pause" class="icon-btn sm hidden" type="button" data-tooltip="Pause / Resume" aria-label="Pause or Resume">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>
+                </svg>
+              </button>
+              <button id="btn-actions" class="icon-btn sm" type="button" data-tooltip="Quick Actions" aria-label="Quick Actions">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+              </button>
+              <button id="btn-history" class="icon-btn sm" type="button" data-tooltip="Activity History" aria-label="Activity History">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+              </button>
+              <button id="btn-theme" class="icon-btn sm" type="button" data-tooltip="Switch Theme (Midnight Sky)" aria-label="Switch Theme">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.2A3.8 3.8 0 0 0 21 10.7C21 6.4 17 3 12 3z"/>
+                  <circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>
+                </svg>
+              </button>
+              <button id="btn-settings" class="icon-btn sm" type="button" data-tooltip="Settings" aria-label="Settings">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="6" x2="6.8" y2="6"/><circle cx="9" cy="6" r="2.2"/><line x1="11.2" y1="6" x2="20" y2="6"/>
+                  <line x1="4" y1="12" x2="12.8" y2="12"/><circle cx="15" cy="12" r="2.2"/><line x1="17.2" y1="12" x2="20" y2="12"/>
+                  <line x1="4" y1="18" x2="7.8" y2="18"/><circle cx="10" cy="18" r="2.2"/><line x1="12.2" y1="18" x2="20" y2="18"/>
+                </svg>
+              </button>
+            </div>
+            <div class="win-controls" data-no-drag="true">
+              <button id="btn-win-min" class="win-btn win-min" type="button" data-tooltip="Minimize" aria-label="Minimize Window" data-no-drag="true">
+                <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.5" y1="6" x2="9.5" y2="6"/></svg>
+              </button>
+              <button id="btn-win-restore" class="win-btn win-restore" type="button" data-tooltip="Restore Window" aria-label="Restore Window" data-no-drag="true">
+                <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.2" width="5.8" height="5.8" rx="1"/><path d="M4.2 4.2V2.9A.9.9 0 0 1 5.1 2h4a.9.9 0 0 1 .9.9v4a.9.9 0 0 1-.9.9H7.8"/></svg>
+              </button>
+              <button id="btn-win-close" class="win-btn win-close" type="button" data-tooltip="Close Nano" aria-label="Close Window" data-no-drag="true">
+                <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Compact command input + icon-only Mic / Run / Stop / Voice / Mode -->
+        <div class="bar-row">
+          <div class="input-wrap">
+            <svg class="input-lead" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <input id="cmd-input" class="cmd-input" type="text" placeholder="Ask Nano…" data-tooltip="Ready (Ctrl+Shift+Space)" autocomplete="off" />
+          </div>
+          <button id="btn-voice-in" class="icon-btn lg" type="button" data-tooltip="Voice Input" aria-label="Toggle Microphone">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
+            </svg>
+          </button>
+          <button id="btn-run" class="run-btn icon-primary" type="button" data-tooltip="Run (Enter)" aria-label="Run command">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+          <button id="btn-stop" class="stop-btn icon-primary hidden" type="button" data-tooltip="Stop (Esc twice)" aria-label="Stop action">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="5" y="5" width="14" height="14" rx="2.5"/>
+            </svg>
+          </button>
+          <div class="mode-dock" data-no-drag="true">
+            <button id="btn-speak" class="icon-btn sm-tog active" type="button" data-tooltip="Voice Replies On — click to mute" aria-label="Toggle Voice Replies">
+              <svg id="ico-speak-on" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              </svg>
+              <svg id="ico-speak-off" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>
+              </svg>
+            </button>
+            <button id="btn-mode" class="icon-btn sm-tog mode-chip" type="button" data-tooltip="Mode: Chat API (click to switch to Streaming)" aria-label="Toggle Chat or Stream mode">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path id="ico-mode-chat" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <path id="ico-mode-live" class="hidden" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+              <span id="lbl-mode" class="sr-only">Chat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live status strip (hidden when idle so main window stays 380x74) -->
+    <div id="status-strip" class="status-strip hidden">
+      <span id="status-line" class="status-line">Ready</span>
+    </div>
+
+    <!-- Quick Actions Menu -->
+    <div id="actions-menu" class="actions-menu hidden">
+      <button type="button" data-action="draw">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Draw</span>
+      </button>
+      <button type="button" data-action="clear_draw">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        <span>Clear</span>
+      </button>
+      <button type="button" data-action="inspect">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+        <span>Inspect</span>
+      </button>
+      <button type="button" data-action="open_log">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Log</span>
+      </button>
+      <hr />
+      <button type="button" data-cmd="open notepad">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>Editor</span>
+      </button>
+      <button type="button" data-cmd="open calculator">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+        <span>Calc</span>
+      </button>
+      <button type="button" data-cmd="delete text">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        <span>Clear Text</span>
+      </button>
+      <button type="button" data-cmd="close notepad">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        <span>Close Ed.</span>
+      </button>
+      <button type="button" class="actions-half" data-action="draw_pad" data-tooltip="Open theme-matched Draw & Annotate Pad">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/><circle cx="6" cy="6" r="2"/></svg>
+        <span>Note / Pad</span>
+      </button>
+      <button id="btn-speed" class="actions-half" type="button" data-tooltip="Toggle Capture Speed (Std / Fast)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg>
+        <span>Speed: <strong id="lbl-speed">Std</strong></span>
+      </button>
+    </div>
+
+    <!-- Notification toast stack (SHOWN ONLY FOR CONFUSION, APPROVAL REQUIRED, OR CAPTCHA) -->
+    <div id="toast-stack" aria-live="polite"></div>
+
+    <!-- Dedicated Chat Mode Window (Chat mode ONLY; hidden in Streaming mode) -->
+    <div id="chat-panel" class="drawer chat-panel hidden">
+      <div class="drawer-head" data-drag="true">
+        <span class="drawer-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="chat-title">Chat</span>
+          <small id="chat-status-pill" class="muted-tag hidden"></small>
+        </span>
+        <div class="head-right" data-no-drag="true">
+          <div class="drawer-actions" data-no-drag="true">
+            <button id="btn-chat-route" class="icon-btn sm" type="button" data-tooltip="Mode: Auto (replies to questions, runs actions)" aria-label="Chat route mode">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6l2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6l2.8-2.8"/></svg>
+            </button>
+            <button id="btn-chat-new" class="icon-btn sm" type="button" data-tooltip="New Chat" aria-label="Start New Chat">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button id="btn-chat-history" class="icon-btn sm" type="button" data-tooltip="Recent Chats (max 3)" aria-label="Recent Chat History">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><path d="M12 7v5l3 2"/></svg>
+            </button>
+          </div>
+          <button id="btn-close-chat" class="win-btn win-close" type="button" data-tooltip="Close Chat" aria-label="Close Chat Window" data-no-drag="true">
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Last 3 Chat Conversations (with per-chat delete & clear all) -->
+      <div id="chat-history-bar" class="chat-hist-bar hidden">
+        <div class="chat-hist-head">
+          <span class="hint-line">Last 3 Chats</span>
+          <button id="btn-chat-clear-all" class="icon-btn sm danger-ico" type="button" data-tooltip="Delete All Chat History" aria-label="Delete all chats">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+          </button>
+        </div>
+        <div id="chat-history-list" class="chat-hist-list"></div>
+      </div>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+      <div id="chat-attachments" class="chat-att-bar hidden"></div>
+
+      <div class="chat-composer">
+        <input id="chat-file-input" type="file" multiple class="sr-only" />
+        <button id="btn-chat-attach" class="icon-btn chat-ico-btn" type="button" data-tooltip="Attach any file (Word, Excel, image, code, PDF, text…)" aria-label="Attach File">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <button id="btn-chat-mic" class="icon-btn chat-ico-btn" type="button" data-tooltip="Transcribe voice to chat (works with all LLMs)" aria-label="Transcribe voice">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+        </button>
+        <textarea id="chat-input" class="cmd-input chat-input" rows="1" placeholder="Ask anything or run a desktop/Office task…"></textarea>
+        <button id="btn-chat-send" class="run-btn icon-primary" type="button" data-tooltip="Send (Enter)" aria-label="Send message">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Activity History Drawer -->
+    <div id="history-panel" class="drawer hidden">
+      <div class="drawer-head" data-drag="true">
+        <span class="drawer-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          History
+        </span>
+        <div class="head-right" data-no-drag="true">
+          <div class="drawer-actions" data-no-drag="true">
+            <button id="btn-open-log-2" class="icon-btn sm" type="button" data-tooltip="Open Action Log" aria-label="Open Log">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </button>
+            <button id="btn-reset-session" class="icon-btn sm" type="button" data-tooltip="Reset Session Memory" aria-label="Reset Memory">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+            </button>
+            <button id="btn-clear-history" class="icon-btn sm" type="button" data-tooltip="Clear History" aria-label="Clear History">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            </button>
+          </div>
+          <button id="btn-close-history" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close History" data-no-drag="true">
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+
+    <!-- Multi-Tab Settings Panel (560x495, 5 segmented tabs) -->
+    <div id="settings-panel" class="drawer hidden">
+      <div class="drawer-head" data-drag="true">
+        <span class="drawer-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="6.8" y2="6"/><circle cx="9" cy="6" r="2.2"/><line x1="11.2" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="12.8" y2="12"/><circle cx="15" cy="12" r="2.2"/><line x1="17.2" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="7.8" y2="18"/><circle cx="10" cy="18" r="2.2"/><line x1="12.2" y1="18" x2="20" y2="18"/></svg>
+          Settings
+          <small id="platform-pill" class="muted-tag"></small>
+        </span>
+        <div class="head-right" data-no-drag="true">
+          <button id="btn-close-settings" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close Settings" data-no-drag="true">
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="tabs-bar" role="tablist" aria-label="Settings sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="chat">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Chat API</span>
+          <span id="tab-dot-chat" class="tab-active-dot" data-tooltip="Active API mode"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="live">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Streaming</span>
+          <span id="tab-dot-live" class="tab-active-dot hidden" data-tooltip="Active API mode"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="voice">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          <span>Voice</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="general">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.2A3.8 3.8 0 0 0 21 10.7C21 6.4 17 3 12 3z"/></svg>
+          <span>General</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          <span>MCP &amp; DB</span>
+          <span id="tab-dot-tools" class="tab-active-dot hidden" data-tooltip="Active MCP tools or Vector DB enabled"></span>
+        </button>
+      </div>
+
+      <div class="settings-body">
+        <!-- Tab 1: Chat API -->
+        <div id="tab-pane-chat" class="tab-pane" role="tabpanel">
+          <label class="mode-card" id="card-chat">
+            <input type="radio" name="apiMode" value="Chat" id="radio-chat" />
+            <div>
+              <strong>Use Chat API Mode</strong>
+              <small>REST / SSE or local Ollama (exclusive — disables Streaming)</small>
+            </div>
+          </label>
+          <fieldset id="fs-chat" class="cfg-box">
+            <legend>Chat Endpoint</legend>
+            <div class="grid2">
+              <label>Preset <select id="chat-preset"></select></label>
+              <label>Protocol
+                <select id="chat-protocol">
+                  <option value="Auto">Auto</option>
+                  <option value="OpenAiCompatible">OpenAI Chat</option>
+                  <option value="OpenAiResponses">OpenAI Responses</option>
+                  <option value="Anthropic">Anthropic</option>
+                  <option value="GeminiNative">Gemini Native</option>
+                  <option value="OllamaNative">Ollama /api/chat</option>
+                </select>
+              </label>
+            </div>
+            <label>Chat API URL <input id="chat-url" type="text" placeholder="http://localhost:11434 or https://.../chat/completions" /></label>
+            <div class="grid2">
+              <label>Model
+                <div class="model-row">
+                  <input id="chat-model" type="text" list="ollama-chat-models" placeholder="llama3.2 / llava / gemini-2.5-flash" />
+                  <button id="btn-refresh-chat-models" class="icon-btn refresh-btn" type="button" data-tooltip="Refresh local Ollama models (/api/tags)" aria-label="Refresh Ollama models">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                  </button>
+                </div>
+                <datalist id="ollama-chat-models"></datalist>
+              </label>
+              <label>API Key
+                <div class="secret-row">
+                  <input id="chat-key" type="password" placeholder="Optional for local Ollama" />
+                  <span id="chat-key-saved" class="saved-pill hidden">Saved</span>
+                  <button id="btn-clear-chat-key" class="pill-btn xs-btn hidden" type="button" data-tooltip="Clear saved Chat API key">Clear</button>
+                </div>
+              </label>
+            </div>
+            <div class="inline-row">
+              <label class="inline-chk"><input id="chk-show-chat-key" type="checkbox" /> Show key</label>
+              <label class="inline-chk"><input id="chk-stream-chat" type="checkbox" /> Stream SSE</label>
+            </div>
+            <small id="chat-hint" class="hint-line"></small>
+          </fieldset>
+        </div>
+
+        <!-- Tab 2: Streaming API -->
+        <div id="tab-pane-live" class="tab-pane hidden" role="tabpanel">
+          <label class="mode-card" id="card-live">
+            <input type="radio" name="apiMode" value="Live" id="radio-live" />
+            <div>
+              <strong>Use Streaming API Mode</strong>
+              <small>Live SSE / NDJSON / WS or local Ollama (exclusive — disables Chat)</small>
+            </div>
+          </label>
+          <fieldset id="fs-live" class="cfg-box">
+            <legend>Streaming Endpoint</legend>
+            <div class="grid2">
+              <label>Preset <select id="live-preset"></select></label>
+              <label>Engine
+                <select id="live-engine">
+                  <option value="ChatModel">HTTP SSE / NDJSON</option>
+                  <option value="Gemini">Gemini Live WS</option>
+                  <option value="OpenAiRealtime">OpenAI Realtime WS</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid2">
+              <label>Protocol
+                <select id="live-protocol">
+                  <option value="Auto">Auto</option>
+                  <option value="OpenAiCompatible">OpenAI Chat</option>
+                  <option value="OpenAiResponses">OpenAI Responses</option>
+                  <option value="Anthropic">Anthropic</option>
+                  <option value="GeminiNative">Gemini Native</option>
+                  <option value="OllamaNative">Ollama /api/chat</option>
+                </select>
+              </label>
+              <label>Model
+                <div class="model-row">
+                  <input id="live-model" type="text" list="ollama-live-models" placeholder="llava / qwen2.5vl / llama3.2" />
+                  <button id="btn-refresh-live-models" class="icon-btn refresh-btn" type="button" data-tooltip="Refresh local Ollama models (/api/tags)" aria-label="Refresh Ollama models">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                  </button>
+                </div>
+                <datalist id="ollama-live-models"></datalist>
+              </label>
+            </div>
+            <label>Streaming API URL <input id="live-url" type="text" placeholder="http://localhost:11434, https://..., or wss://..." /></label>
+            <label>API Key
+              <div class="secret-row">
+                <input id="live-key" type="password" placeholder="Optional for local Ollama" />
+                <span id="live-key-saved" class="saved-pill hidden">Saved</span>
+                <button id="btn-clear-live-key" class="pill-btn xs-btn hidden" type="button" data-tooltip="Clear saved Streaming API key">Clear</button>
+              </div>
+            </label>
+            <div class="inline-row">
+              <label class="inline-chk"><input id="chk-show-live-key" type="checkbox" /> Show key</label>
+              <label class="inline-chk"><input id="chk-live-speak" type="checkbox" /> Duplex Audio (WS)</label>
+            </div>
+            <small id="live-hint" class="hint-line"></small>
+          </fieldset>
+        </div>
+
+        <!-- Tab 3: Voice -->
+        <div id="tab-pane-voice" class="tab-pane hidden" role="tabpanel">
+          <fieldset class="cfg-box">
+            <legend>Human Voice Profile</legend>
+            <div class="grid2">
+              <label>Gender
+                <select id="voice-gender">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                </select>
+              </label>
+              <label>Accent <select id="voice-accent"></select></label>
+            </div>
+            <div class="grid2">
+              <label><span class="slider-head"><span>Rate</span><span id="rate-val" class="slider-val">1.0×</span></span><input id="voice-rate" type="range" min="0.6" max="1.6" step="0.05" value="1.0" /></label>
+              <label><span class="slider-head"><span>Volume</span><span id="vol-val" class="slider-val">100%</span></span><input id="voice-vol" type="range" min="0.1" max="1.0" step="0.05" value="1.0" /></label>
+            </div>
+            <div class="checks">
+              <label><input id="chk-speak" type="checkbox" /> Speak replies aloud</label>
+            </div>
+            <small class="hint-line">Female &amp; Male voices across US, UK, Australian, Indian, Canadian, and Irish accents with echo suppression.</small>
+          </fieldset>
+        </div>
+
+        <!-- Tab 4: General (Theme, Display, Safety) -->
+        <div id="tab-pane-general" class="tab-pane hidden" role="tabpanel">
+          <div class="theme-bar">
+            <span class="theme-lbl">Theme</span>
+            <div id="theme-swatches" class="theme-swatches"></div>
+            <select id="theme-select" class="theme-select" aria-label="Select Theme"></select>
+          </div>
+          <fieldset class="cfg-box">
+            <legend>System &amp; Safety</legend>
+            <div class="grid3">
+              <label>Display <select id="display-select"></select></label>
+              <label>Mouse
+                <select id="mouse-speed">
+                  <option value="Slow">Slow</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Fast">Fast</option>
+                  <option value="Instant">Instant</option>
+                </select>
+              </label>
+              <label>Daily Cap <input id="daily-cap" type="number" min="0" max="10000" value="0" /></label>
+            </div>
+            <div class="checks">
+              <label><input id="chk-popups" type="checkbox" /> Popups (confusion/approval/CAPTCHA only)</label>
+              <label><input id="chk-confirm" type="checkbox" /> Confirm Delete, Remove, Money &amp; Cart</label>
+              <label><input id="chk-log" type="checkbox" /> Action Log (secrets redacted)</label>
+            </div>
+            <label>Custom Instructions <input id="custom-instr" type="text" placeholder="Optional preferences…" /></label>
+          </fieldset>
+        </div>
+
+        <!-- Tab 5: MCP Tools & Vector DB (Strictly Opt-In) -->
+        <div id="tab-pane-tools" class="tab-pane hidden" role="tabpanel">
+          <div class="tools-optin-bar">
+            <span class="hint-line">Strictly opt-in: dormant with zero overhead unless an entry is added and enabled.</span>
+            <span id="tools-active-pill" class="usage-tag">0 active</span>
+          </div>
+
+          <fieldset class="cfg-box">
+            <legend>MCP Servers (Tools)</legend>
+            <div class="tools-sec-head">
+              <span class="hint-line">Expose external tools via Stdio JSON-RPC or Streamable HTTP / SSE.</span>
+              <button id="btn-add-mcp" class="pill-btn xs-btn" type="button" data-tooltip="Add an MCP tool server">+ Add Server</button>
+            </div>
+            <div id="mcp-list" class="cfg-item-list"></div>
+          </fieldset>
+
+          <fieldset class="cfg-box">
+            <legend>Vector DB (Memory / RAG)</legend>
+            <div class="tools-sec-head">
+              <span class="hint-line">Semantic memory &amp; RAG using Local JSON, Qdrant, Chroma, Pinecone, or Custom HTTP.</span>
+              <button id="btn-add-vdb" class="pill-btn xs-btn" type="button" data-tooltip="Add a Vector DB store">+ Add Vector DB</button>
+            </div>
+            <div id="vdb-list" class="cfg-item-list"></div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="settings-foot">
+        <span class="foot-status"><span id="usage-text" class="usage-tag" data-tooltip="Requests today">0</span><span id="test-status" class="status-line"></span></span>
+        <div class="drawer-actions">
+          <button id="btn-preview-voice" class="pill-btn ico-lbl" type="button" data-tooltip="Preview Voice">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            <span>Voice</span>
+          </button>
+          <button id="btn-test-api" class="pill-btn ico-lbl" type="button" data-tooltip="Test Active API">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Test</span>
+          </button>
+          <button id="btn-save-settings" class="run-btn ico-lbl" type="button" data-tooltip="Save Settings">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Save</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fallback inline modals (mobile & headless only — desktop hosts open custom frameless 98.5%-opacity windows, content box 120x80..820x605 with scrollbars) -->
+    <div id="confirm-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cf-title">
+      <div class="modal-card modal-confirm">
+        <div class="modal-head">
+          <span class="modal-title">
+            <span class="modal-ico danger" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </span>
+            <strong id="cf-title">Approval Required</strong>
+          </span>
+          <div class="head-right" data-no-drag="true">
+            <span id="cf-risk" class="risk-pill">HIGH</span>
+            <button id="cf-close" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close" data-no-drag="true">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <span class="lbl">Action</span><span id="cf-action"></span>
+          <span class="lbl">App</span><span id="cf-app"></span>
+          <span class="lbl">Target</span><span id="cf-target"></span>
+          <span class="lbl">Reason</span><span id="cf-reasons"></span>
+        </div>
+        <input id="cf-modify" class="cmd-input" type="text" placeholder="Redirect Nano instead…" />
+        <div class="modal-foot">
+          <span id="cf-countdown" class="status-line">60s</span>
+          <div class="drawer-actions">
+            <button id="cf-modify-btn" class="pill-btn modal-ico-btn" type="button" data-tooltip="Redirect action" aria-label="Redirect action">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+            </button>
+            <button id="cf-deny" class="pill-btn modal-ico-btn" type="button" data-tooltip="Cancel" aria-label="Cancel">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+            <button id="cf-approve" class="stop-btn modal-ico-btn" type="button" data-tooltip="Approve" aria-label="Approve">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="input-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="in-title">
+      <div class="modal-card modal-input">
+        <div class="modal-head">
+          <span class="modal-title">
+            <span class="modal-ico accent" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            <strong id="in-title">Input Needed</strong>
+          </span>
+          <div class="head-right" data-no-drag="true">
+            <button id="in-close" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close" data-no-drag="true">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="in-html" class="rich-html hidden"></div>
+        <p id="in-prompt" class="modal-text"></p>
+        <div id="in-choices" class="choices"></div>
+        <div id="in-form" class="dyn-form hidden"></div>
+        <div id="in-err" class="dyn-error hidden"></div>
+        <input id="in-field" class="cmd-input" type="text" placeholder="Type your response…" />
+        <div class="modal-foot">
+          <span></span>
+          <div class="drawer-actions">
+            <button id="in-cancel" class="pill-btn modal-ico-btn" type="button" data-tooltip="Cancel" aria-label="Cancel">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+            <button id="in-submit" class="run-btn modal-ico-btn" type="button" data-tooltip="Send / Continue" aria-label="Send">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="inspect-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="insp-title">
+      <div class="modal-card modal-inspect">
+        <div class="modal-head">
+          <span class="modal-title">
+            <span class="modal-ico accent" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <strong id="insp-title">Window Elements</strong>
+          </span>
+          <div class="head-right" data-no-drag="true">
+            <button id="insp-close" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close" data-no-drag="true">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <pre id="insp-content" class="inspect-pre"></pre>
+        <div class="modal-foot">
+          <span id="insp-note" class="status-line"></span>
+          <button id="insp-ok" class="run-btn modal-ico-btn" type="button" data-tooltip="Done" aria-label="Done">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme-matched Annotation Window (fallback/mobile/headless) -->
+    <div id="annotation-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ann-title">
+      <div class="modal-card modal-annotation">
+        <div class="modal-head">
+          <span class="modal-title">
+            <span class="modal-ico accent" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <strong id="ann-title">Annotation</strong>
+          </span>
+          <div class="head-right" data-no-drag="true">
+            <button id="ann-close" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close" data-no-drag="true">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="ann-body" class="note-body"></div>
+        <div class="modal-foot">
+          <span></span>
+          <div class="drawer-actions">
+            <button id="ann-clear" class="pill-btn modal-ico-btn" type="button" data-tooltip="Clear All" aria-label="Clear All">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            </button>
+            <button id="ann-ok" class="run-btn modal-ico-btn" type="button" data-tooltip="Done" aria-label="Done">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme-matched Message Window (fallback/mobile/headless) -->
+    <div id="message-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="msg-title">
+      <div id="msg-card" class="modal-card modal-message">
+        <div class="modal-head">
+          <span class="modal-title">
+            <span id="msg-ico" class="modal-ico accent" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <strong id="msg-title">Nano</strong>
+          </span>
+          <div class="head-right" data-no-drag="true">
+            <button id="msg-close" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close" data-no-drag="true">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="msg-body" class="note-body"></div>
+        <div class="modal-foot">
+          <span id="msg-sub" class="status-line"></span>
+          <button id="msg-ok" class="run-btn modal-ico-btn" type="button" data-tooltip="OK" aria-label="OK">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme-matched Interactive Draw & Annotate Pad (works on Windows, Mac, Linux, Android, iOS) -->
+    <div id="draw-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="draw-title">
+      <div class="modal-card modal-draw">
+        <div class="modal-head">
+          <span class="modal-title">
+            <span class="modal-ico accent" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <strong id="draw-title">Draw &amp; Annotate</strong>
+          </span>
+          <div class="head-right" data-no-drag="true">
+            <button id="draw-close" class="win-btn win-close" type="button" data-tooltip="Close" aria-label="Close" data-no-drag="true">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2.8" y1="2.8" x2="9.2" y2="9.2"/><line x1="9.2" y1="2.8" x2="2.8" y2="9.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="draw-toolbar">
+          <div class="draw-tools-track">
+            <button type="button" class="pill-btn modal-ico-btn active" data-draw-tool="pen" data-tooltip="Pen" aria-label="Pen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
+            <button type="button" class="pill-btn modal-ico-btn" data-draw-tool="box" data-tooltip="Box" aria-label="Box">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>
+            </button>
+            <button type="button" class="pill-btn modal-ico-btn" data-draw-tool="arrow" data-tooltip="Arrow" aria-label="Arrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
+            </button>
+          </div>
+          <div class="draw-actions">
+            <button id="draw-undo" type="button" class="pill-btn modal-ico-btn" data-tooltip="Undo" aria-label="Undo">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            </button>
+            <button id="draw-clear" type="button" class="pill-btn modal-ico-btn" data-tooltip="Clear" aria-label="Clear">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <canvas id="draw-canvas" class="draw-canvas" width="420" height="185"></canvas>
+        <input id="draw-note" class="cmd-input" type="text" placeholder="Add annotation note or command…" />
+        <div class="modal-foot">
+          <span id="draw-count" class="status-line">0 shapes</span>
+          <div class="drawer-actions">
+            <button id="draw-pin" class="pill-btn modal-ico-btn" type="button" data-tooltip="Pin Note" aria-label="Pin Note">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1V4H8v2a1 1 0 0 1 1 1z"/></svg>
+            </button>
+            <button id="draw-send" class="run-btn modal-ico-btn" type="button" data-tooltip="Send Annotation" aria-label="Send">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ns-tooltip" class="ns-tooltip hidden" role="tooltip"></div>
+  <script src="nanosky-voice.js"></script>
+  <script src="nanosky-app.js"></script>
+</body>
+</html>
