@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Deploy">
+  <!--
+    Single cross-platform deployment file for Nano across Windows, macOS, Linux, and Android.
+    Usage:
+      dotnet msbuild deploy.proj -t:Deploy
+      dotnet msbuild deploy.proj -t:Deploy -p:TargetOS=windows
+      dotnet msbuild deploy.proj -t:Deploy -p:TargetOS=mac
+      dotnet msbuild deploy.proj -t:Deploy -p:TargetOS=linux
+      dotnet msbuild deploy.proj -t:Deploy -p:TargetOS=android
+      dotnet msbuild deploy.proj -t:Deploy -p:TargetOS=all
+  -->
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <OutputRoot>$(MSBuildThisFileDirectory)dist</OutputRoot>
+    <TargetOS Condition="'$(TargetOS)' == '' and $([MSBuild]::IsOSPlatform('windows'))">windows</TargetOS>
+    <TargetOS Condition="'$(TargetOS)' == '' and $([MSBuild]::IsOSPlatform('osx'))">mac</TargetOS>
+    <TargetOS Condition="'$(TargetOS)' == '' and !$([MSBuild]::IsOSPlatform('windows')) and !$([MSBuild]::IsOSPlatform('osx'))">linux</TargetOS>
+  </PropertyGroup>
+
+  <Target Name="DeployWindows" Condition="'$(TargetOS)' == 'windows' or '$(TargetOS)' == 'all'">
+    <Message Importance="high" Text="[Deploy] Publishing Windows self-contained bundle (win-x64)..." />
+    <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)NanoSky.Maui/NanoSky.Maui.csproj&quot; -p:PublishProfile=Windows-win-x64 -c $(Configuration)" />
+    <ZipDirectory SourceDirectory="$(OutputRoot)/windows-win-x64" DestinationFile="$(OutputRoot)/Nano-Windows-win-x64.zip" Overwrite="true" />
+  </Target>
+
+  <Target Name="DeployMac" Condition="'$(TargetOS)' == 'mac' or '$(TargetOS)' == 'all'">
+    <Message Importance="high" Text="[Deploy] Publishing macOS self-contained bundle (maccatalyst-arm64)..." />
+    <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)NanoSky.Maui/NanoSky.Maui.csproj&quot; -p:PublishProfile=Mac-maccatalyst-arm64 -c $(Configuration)" />
+    <ZipDirectory SourceDirectory="$(OutputRoot)/mac-maccatalyst-arm64" DestinationFile="$(OutputRoot)/Nano-macOS-arm64.zip" Overwrite="true" />
+  </Target>
+
+  <Target Name="DeployLinux" Condition="'$(TargetOS)' == 'linux' or '$(TargetOS)' == 'all'">
+    <Message Importance="high" Text="[Deploy] Publishing Linux self-contained single-file bundle (linux-x64)..." />
+    <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)NanoSky.Linux/NanoSky.Linux.csproj&quot; -p:PublishProfile=Linux-linux-x64 -c $(Configuration)" />
+    <ZipDirectory SourceDirectory="$(OutputRoot)/linux-x64" DestinationFile="$(OutputRoot)/Nano-Linux-x64.zip" Overwrite="true" />
+  </Target>
+
+  <Target Name="DeployAndroid" Condition="'$(TargetOS)' == 'android' or '$(TargetOS)' == 'all'">
+    <Message Importance="high" Text="[Deploy] Publishing Android APK (android-arm64)..." />
+    <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)NanoSky.Maui/NanoSky.Maui.csproj&quot; -p:PublishProfile=Android-android-arm64 -p:IncludeMobileTargets=true -c $(Configuration)" />
+  </Target>
+
+  <Target Name="Deploy" DependsOnTargets="DeployWindows;DeployMac;DeployLinux;DeployAndroid">
+    <Message Importance="high" Text="[Deploy] Finished TargetOS='$(TargetOS)'. Artifacts in $(OutputRoot)" />
+  </Target>
+</Project>
