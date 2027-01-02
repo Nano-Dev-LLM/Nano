@@ -124,3 +124,6 @@ NanoSky.sln
 ## Verification Scope Note
 - In this Linux environment (no .NET MAUI workloads installed), `NanoSky.Core`, `NanoSky.Linux`, `NanoSky.Tests`, JS syntax, and the live WebUI (via headless loopback + browser inspection) are built and executed natively.
 - `NanoSky.Maui` platform code (`WINDOWS`, `MACCATALYST`, `ANDROID`, `IOS`) is checked via Roslyn compilation against MAUI/WinUI/Android/iOS stubs with `TreatWarningsAsErrors=true`; native executable packaging requires `dotnet workload install maui` on Windows or macOS.
+
+
+Better than Chatgpt opensky
